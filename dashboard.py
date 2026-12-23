@@ -1,0 +1,21 @@
+import csv
+from pathlib import Path
+
+THRESHOLD = 58
+TITLE = "우리 공장 온도 관제판"
+
+with Path(__file__).with_name("sensor_log.csv").open(newline="", encoding="utf-8-sig") as file:
+    records = [(row["시간"], float(row["온도"])) for row in csv.DictReader(file)]
+
+records.sort()
+print(TITLE)
+print(f"기록 수: {len(records)}개")
+if records:
+    average = sum(temp for _, temp in records) / len(records)
+    time, maximum = max(records, key=lambda record: record[1])
+    print(f"평균 온도: {average:.1f}도")
+    print(f"최고 온도: {maximum:.1f}도 ({time})")
+else:
+    print("평균 온도: 없음")
+    print("최고 온도: 없음")
+print(f"경보 수: {sum(temp > THRESHOLD for _, temp in records)}회")
