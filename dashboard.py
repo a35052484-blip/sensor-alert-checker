@@ -21,3 +21,9 @@ else:
     print("평균 온도: 없음")
     print("최고 온도: 없음")
 print(f"경보 수: {sum(temp > THRESHOLD for _, temp in records)}회")
+
+print("\n시간별 온도 상황판")
+for time, temp in records:
+    bar = "■" * max(0, int(temp - 45))
+    alert = " 경보" if temp > THRESHOLD else ""
+    print(f"{time} {temp:.1f}도 {bar}{alert}")
