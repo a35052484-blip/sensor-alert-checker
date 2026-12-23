@@ -1,6 +1,6 @@
 # 황우진의 스마트 온도 관제판
 
-![센서 CSV 기반 대시보드 요약 이미지](dashboard-preview.svg)
+![실제 웹 대시보드 실행 화면](dashboard.png.png)
 
 센서 CSV 기록을 분석하여 58°C 초과 경보를 표시하는 Python 프로젝트입니다.
 
