@@ -2,13 +2,15 @@ import csv
 from pathlib import Path
 
 THRESHOLD = 58
-TITLE = "우리 공장 온도 관제판"
+TITLE = "황우진의 스마트 온도 관제판"
 
 with Path(__file__).with_name("sensor_log.csv").open(newline="", encoding="utf-8-sig") as file:
     records = [(row["시간"], float(row["온도"])) for row in csv.DictReader(file)]
 
 records.sort()
+print("=" * 40)
 print(TITLE)
+print("=" * 40)
 print(f"기록 수: {len(records)}개")
 if records:
     average = sum(temp for _, temp in records) / len(records)
